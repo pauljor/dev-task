@@ -1,6 +1,6 @@
 # Open requests CSV export: Design
 
-Status: Draft.
+Status: Implemented 2026-12-09.
 Developer: TBD (the candidate)
 Files: [requirements.md](requirements.md) · [tasks.md](tasks.md) · [estimate.md](estimate.md) · [how it works](open-requests-csv-export-how-it-works.html) · [README.md](README.md)
 

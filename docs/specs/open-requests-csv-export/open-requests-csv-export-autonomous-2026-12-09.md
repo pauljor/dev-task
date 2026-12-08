@@ -1,10 +1,10 @@
 # Autonomous run report, 2026-12-09
 
 ## 1. Result
-Built the script, tests and README. 9 of 9 feasible tasks done, 9 tests pass. No branch and no commits, as instructed (the folder is not a git repository). No PR, no Jira.
+Built the script, tests and README. 9 of 9 feasible tasks done, 9 tests pass. No branch and no commits were made during the run, as instructed. No PR, no Jira. Update: gated task 5.1 (AI note) was completed afterwards, so all tasks are done.
 
 ## 2. Done
-All tasks in `tasks.md` are ticked except gated 5.1. Done by the main session alone (no agents dispatched; the work was five small tasks in three files).
+All tasks in `tasks.md` were ticked except gated 5.1, which was done afterwards (see section 3). Done by the main session alone (no agents dispatched; the work was five small tasks in three files).
 
 | Task | Delivered |
 |---|---|
@@ -17,7 +17,7 @@ All tasks in `tasks.md` are ticked except gated 5.1. Done by the main session al
 Tests were written before the script and failed for the right reason (module missing).
 
 ## 3. Not done and why
-- **5.1 AI note in the README (gated, OQ4):** left unticked. The draft in `AI_USAGE_NOTE.md` includes statements ("I rejected...") that the candidate has not confirmed, and the coding-phase example does not exist until the candidate states it. Not added to the README.
+- **5.1 AI note in the README (gated, OQ4):** left open during the run, because the first draft held statements the candidate had not confirmed. Done afterwards: `AI_USAGE_NOTE.md` was rewritten from real session events (tests failing first, then a mutation check) and added to both README files; 5.1 is ticked.
 - Outside this run (NG1, NG2): the screen recording, the submission message, packaging.
 
 ## 4. Review findings
@@ -39,13 +39,13 @@ No review agents ran (no data, security or dependency surface; no code-reviewer 
 - Removed `__pycache__` after the test runs. `open_requests.csv` from the verification run is left in the project root.
 
 ## 7. Needs your attention
-- `AI_USAGE_NOTE.md` section 5 is a draft; its last sentence says the tests "will" run. They have now passed, so update it, and add a real coding-phase example, before pasting it into the README.
+- Resolved after the run: the AI note is final and is in both README files.
 - The time and recording requirements are yours: elapsed time, recording link, submission message.
 
 ## 8. Ready to run
 Nothing pending. If you later create a repository: `git init`, then add `open_requests.py`, `test_open_requests.py`, `test_checks.py` and `README.md` (the CSV is a run output; add it only if you want the sample).
 
 ## 9. Suggested next steps
-1. Finish the AI note (task 5.1) and add it to `README.md`.
+1. (Done) Finish the AI note (task 5.1) and add it to `README.md`.
 2. Run `python -m unittest -v` once more from a clean copy of the folder.
 3. Walk through `SUBMISSION_CHECKLIST.md`.

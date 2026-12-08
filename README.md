@@ -2,7 +2,7 @@
 
 Reads a paginated mock `GET /requests` API (a local function, no network), keeps the requests whose status is exactly `open`, and writes them to `open_requests.csv` with columns `id,title`. It starts at `/requests` and follows `next` until it is null. If an id appears more than once as `open`, the first occurrence is kept, in first-seen order.
 
-Requires Python 3 (standard library only, nothing to install).
+Requires Python 3 (standard library only, nothing to install). Use `python3` instead of `python` if `python` is not found.
 
 ## Run
 

@@ -1,6 +1,6 @@
 # Open requests CSV export: Estimate
 
-Status: Draft, 2026-12-09. Files: [requirements.md](requirements.md) · [design.md](design.md) · [tasks.md](tasks.md) · [README.md](README.md)
+Status: Implemented 2026-12-09 (estimate unchanged; gated task 5.1 was completed afterwards). Files: [requirements.md](requirements.md) · [design.md](design.md) · [tasks.md](tasks.md) · [README.md](README.md)
 
 **Headline: 2.5 days AI-assisted (story points). Manual reference: 3.0 days.** Gated work is extra: 0.25 day either way.
 

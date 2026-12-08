@@ -1,6 +1,6 @@
 # Open requests CSV export: Tasks
 
-Status: Draft. Files: [requirements.md](requirements.md) · [design.md](design.md) · [estimate.md](estimate.md)
+Status: Implemented 2026-12-09. Files: [requirements.md](requirements.md) · [design.md](design.md) · [estimate.md](estimate.md)
 
 Legend: `[backend]` script and its unit tests (backend-engineer) · `[qa]` the submission checks (qa-engineer) · `[docs]` README work (main session). No `{review: ...}` marks: no data, security or dependency surface; every task gets the general `code-reviewer` pass.
 

@@ -1,6 +1,6 @@
 # Open requests CSV export: Requirements
 
-Status: Draft.
+Status: Implemented 2026-12-09.
 Developer: TBD (the candidate)
 Source: `Junior_Software_Developer_Test_Task.pdf` (Junior Software Developer, AI-Assisted Development, 60 minute limit). No ticket, no codebase: the folder held only the PDF when this was planned (2026-12-09).
 
