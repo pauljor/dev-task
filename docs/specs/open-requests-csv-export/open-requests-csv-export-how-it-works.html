@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Requests Export</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mute:#5b6577;--line:#d5dae3;
+--green:#1f8a4c;--greenbg:#e3f4ea;--amber:#a86a00;--amberbg:#fdf1d8;--red:#b3261e;--redbg:#fbe4e2;
+--grey:#6b7280;--greybg:#eceef2;--blue:#1d5fbf;--bluebg:#e2ecfb}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12161d;--card:#1b212b;--ink:#e8ebf1;--mute:#9aa4b5;--line:#343c4a;
+--green:#5ccf8b;--greenbg:#173524;--amber:#f0b44c;--amberbg:#3a2d12;--red:#f08a83;--redbg:#3d1c1a;
+--grey:#a0a8b6;--greybg:#272d38;--blue:#7fb0f5;--bluebg:#18283f}}
+:root[data-theme="dark"]{--bg:#12161d;--card:#1b212b;--ink:#e8ebf1;--mute:#9aa4b5;--line:#343c4a;
+--green:#5ccf8b;--greenbg:#173524;--amber:#f0b44c;--amberbg:#3a2d12;--red:#f08a83;--redbg:#3d1c1a;
+--grey:#a0a8b6;--greybg:#272d38;--blue:#7fb0f5;--bluebg:#18283f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+.eyebrow{color:var(--blue);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+h1{margin:4px 0 8px;font-size:28px}
+h2{font-size:19px;margin:0 0 4px}
+.lede{color:var(--mute);margin:0 0 12px}
+.pill{display:inline-block;background:var(--amberbg);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:18px}
+.cap{color:var(--mute);font-size:14px;margin:0 0 10px}
+.scroll{overflow-x:auto}
+svg{display:block;min-width:760px;width:100%;height:auto}
+svg text{font:13px system-ui,sans-serif;fill:var(--ink)}
+.bx{fill:var(--bluebg);stroke:var(--blue);stroke-width:1.5}
+.ok{fill:var(--greenbg);stroke:var(--green);stroke-width:1.5}
+.bad{fill:var(--redbg);stroke:var(--red);stroke-width:1.5}
+.off{fill:var(--greybg);stroke:var(--grey);stroke-width:1.5}
+.ln{stroke:var(--mute);stroke-width:1.8;fill:none}
+.lnr{stroke:var(--red);stroke-width:1.8;fill:none}
+.ah{fill:var(--mute)}.ahr{fill:var(--red)}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 12px;vertical-align:baseline}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600}
+.tag{border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600}
+.t-ok{background:var(--greenbg);color:var(--green)}
+.t-no{background:var(--greybg);color:var(--grey)}
+.t-dup{background:var(--amberbg);color:var(--amber)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px}
+.card h3{margin:0 0 6px;font-size:15px}
+.card ul{margin:0;padding-left:18px}
+.c-ok{border-top:4px solid var(--green)}.c-bl{border-top:4px solid var(--blue)}.c-am{border-top:4px solid var(--amber)}.c-gr{border-top:4px solid var(--grey)}
+code{background:var(--greybg);padding:0 4px;border-radius:4px;font-size:13px}
+footer{color:var(--mute);font-size:13px;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Open requests CSV export</div>
+<h1>How the export works</h1>
+<p class="lede">A script reads a two-page mock API, keeps the open requests once each, and writes them to a CSV.</p>
+<span class="pill">Plan only, nothing is built yet</span>
+</header>
+
+<section>
+<h2>The big picture</h2>
+<p class="cap">The CSV is written only after every page came back with HTTP 200.</p>
+<div class="scroll">
+<svg viewBox="0 0 900 250" role="img" aria-label="Flow: run script, fetch pages following next, keep open records without duplicates, write open_requests.csv. A non-200 page leads to an error message, exit code 1 and the old CSV untouched.">
+<defs>
+<marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" class="ah"/></marker>
+<marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" class="ahr"/></marker>
+</defs>
+<rect class="bx" x="10" y="30" width="170" height="70" rx="8"/>
+<text x="95" y="62" text-anchor="middle">Run the script</text>
+<text x="95" y="82" text-anchor="middle">python open_requests.py</text>
+<rect class="bx" x="240" y="30" width="190" height="70" rx="8"/>
+<text x="335" y="62" text-anchor="middle">Fetch pages</text>
+<text x="335" y="82" text-anchor="middle">follow next until null</text>
+<rect class="bx" x="490" y="30" width="190" height="70" rx="8"/>
+<text x="585" y="62" text-anchor="middle">Keep open records</text>
+<text x="585" y="82" text-anchor="middle">first per id, first-seen order</text>
+<rect class="ok" x="730" y="30" width="160" height="70" rx="8"/>
+<text x="810" y="62" text-anchor="middle">Write the CSV</text>
+<text x="810" y="82" text-anchor="middle">open_requests.csv</text>
+<path class="ln" d="M180,65 L238,65" marker-end="url(#a)"/>
+<path class="ln" d="M430,65 L488,65" marker-end="url(#a)"/>
+<path class="ln" d="M680,65 L728,65" marker-end="url(#a)"/>
+<path class="lnr" d="M335,100 L335,150" marker-end="url(#ar)"/>
+<text x="345" y="130">any page not 200</text>
+<rect class="bad" x="170" y="152" width="330" height="76" rx="8"/>
+<text x="335" y="180" text-anchor="middle">Print path and status to stderr</text>
+<text x="335" y="200" text-anchor="middle">exit code 1</text>
+<text x="335" y="218" text-anchor="middle">no file access at all</text>
+<rect class="off" x="560" y="152" width="250" height="76" rx="8"/>
+<text x="685" y="186" text-anchor="middle">Existing open_requests.csv</text>
+<text x="685" y="206" text-anchor="middle">stays exactly as it was</text>
+<path class="lnr" d="M500,190 L558,190" marker-end="url(#ar)"/>
+</svg>
+</div>
+<div class="legend"><span class="dot" style="background:var(--blue)"></span>step <span class="dot" style="background:var(--green)"></span>result <span class="dot" style="background:var(--red)"></span>refused <span class="dot" style="background:var(--grey)"></span>untouched</div>
+</section>
+
+<section>
+<h2>What happens to each record</h2>
+<p class="cap">The example data from the task, in the order the script sees it.</p>
+<div class="scroll">
+<table>
+<tr><th>#</th><th>Page</th><th>id</th><th>title</th><th>status</th><th>Result</th></tr>
+<tr><td>1</td><td>/requests</td><td>R1</td><td>Check meter</td><td>open</td><td><span class="tag t-ok">kept (first R1)</span></td></tr>
+<tr><td>2</td><td>/requests</td><td>R2</td><td>Close ticket</td><td>closed</td><td><span class="tag t-no">skipped: not open</span></td></tr>
+<tr><td>3</td><td>/requests?page=2</td><td>R1</td><td>Updated title</td><td>open</td><td><span class="tag t-dup">skipped: id already kept</span></td></tr>
+<tr><td>4</td><td>/requests?page=2</td><td>R3</td><td>Review pump, then log</td><td>open</td><td><span class="tag t-ok">kept</span></td></tr>
+</table>
+</div>
+<p class="cap" style="margin-top:10px">Resulting file: <code>id,title</code> · <code>R1,Check meter</code> · <code>R3,"Review pump, then log"</code> (the comma forces quotes).</p>
+</section>
+
+<section>
+<h2>When page 2 returns 503</h2>
+<p class="cap">Page 1 is only held in memory, so a failure leaves the disk alone.</p>
+<div class="scroll">
+<svg viewBox="0 0 900 150" role="img" aria-label="Page 1 returns 200 and is held in memory, page 2 returns 503, fetching stops, the error is printed, exit code 1, the existing CSV is unchanged.">
+<defs>
+<marker id="b" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" class="ah"/></marker>
+<marker id="br" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" class="ahr"/></marker>
+</defs>
+<rect class="ok" x="10" y="35" width="160" height="70" rx="8"/>
+<text x="90" y="65" text-anchor="middle">/requests</text>
+<text x="90" y="85" text-anchor="middle">HTTP 200, in memory</text>
+<rect class="bad" x="225" y="35" width="170" height="70" rx="8"/>
+<text x="310" y="65" text-anchor="middle">/requests?page=2</text>
+<text x="310" y="85" text-anchor="middle">HTTP 503</text>
+<rect class="bad" x="450" y="35" width="210" height="70" rx="8"/>
+<text x="555" y="62" text-anchor="middle">stderr: ERROR: GET</text>
+<text x="555" y="80" text-anchor="middle">/requests?page=2 ... 503</text>
+<text x="555" y="98" text-anchor="middle">exit code 1</text>
+<rect class="off" x="715" y="35" width="175" height="70" rx="8"/>
+<text x="802" y="65" text-anchor="middle">Old CSV unchanged</text>
+<text x="802" y="85" text-anchor="middle">nothing new written</text>
+<path class="ln" d="M170,70 L223,70" marker-end="url(#b)"/>
+<path class="lnr" d="M395,70 L448,70" marker-end="url(#br)"/>
+<path class="lnr" d="M660,70 L713,70" marker-end="url(#br)"/>
+</svg>
+</div>
+<div class="legend"><span class="dot" style="background:var(--green)"></span>ok <span class="dot" style="background:var(--red)"></span>failure <span class="dot" style="background:var(--grey)"></span>untouched</div>
+</section>
+
+<section>
+<h2>What gets recorded</h2>
+<div class="scroll">
+<table>
+<tr><th>Outcome</th><th>Output</th><th>Exit code</th></tr>
+<tr><td>All pages 200</td><td><code>open_requests.csv</code> with <code>id,title</code></td><td>0</td></tr>
+<tr><td>Any page not 200</td><td>one line on stderr with the path and status; no CSV change</td><td>1</td></tr>
+</table>
+</div>
+</section>
+
+<section>
+<h2>What is in the plan</h2>
+<div class="cards">
+<div class="card c-ok"><h3>First release</h3><ul><li>Page walk, filter, dedupe, CSV</li><li>Non-200 handling</li><li>Two automated checks</li><li>README with commands</li></ul></div>
+<div class="card c-bl"><h3>Second part</h3><ul><li>None</li></ul></div>
+<div class="card c-am"><h3>Waits on other work</h3><ul><li>AI-use note in the README: decision open, written from the real session</li></ul></div>
+<div class="card c-gr"><h3>Not in this plan</h3><ul><li>Screen recording and submission message</li><li>Real HTTP calls</li><li>Retries, extra flags, loop guard, validation</li></ul></div>
+</div>
+<p class="cap" style="margin-top:10px">Plan defaults: Python with the standard library, <code>\n</code> line endings, CSV written in the working directory.</p>
+</section>
+
+<footer>Source: requirements.md, design.md, tasks.md in this folder. 2026-12-09.</footer>
+</main>
+</body>
+</html>
