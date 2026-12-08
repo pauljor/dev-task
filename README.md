@@ -47,3 +47,7 @@ python -m unittest test_checks -v
 - `open_requests.py`: the script (mock API, page walk, filter and dedupe, CSV writer, `main`).
 - `test_open_requests.py`: logic tests.
 - `test_checks.py`: the two checks above.
+
+## AI assistant note
+
+I used Claude Code in the CLI alongside VS Code (model `claude-sonnet-5-5`). One prompt I used was `/spec-plan D:\_GITHUB\developer-task\Junior_Software_Developer_Test_Task.pdf`, which turned the task into a spec with requirements, a design and a task list. I verified the generated code by checking that its tests really catch mistakes: the tests failed first while the script did not exist, then I temporarily made the status filter case-insensitive and removed the id dedupe. The tests failed in both cases (1 and 2 failures), and after I restored the code all 9 passed with `python -m unittest -v`.

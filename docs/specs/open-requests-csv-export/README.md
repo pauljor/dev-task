@@ -18,6 +18,10 @@ A small Python script (standard library only) reads the two-page mock `/requests
 
 2.5 days AI-assisted (story points), 3.0 days manual reference; about 0.5 and 0.6 calendar weeks at 8 hours a day. Gated AI note: +0.25 day.
 
+## AI assistant note
+
+I used Claude Code in the CLI alongside VS Code (model `claude-sonnet-5-5`). One prompt I used was `/spec-plan D:\_GITHUB\developer-task\Junior_Software_Developer_Test_Task.pdf`, which turned the task into a spec with requirements, a design and a task list. I verified the generated code by checking that its tests really catch mistakes: the tests failed first while the script did not exist, then I temporarily made the status filter case-insensitive and removed the id dedupe. The tests failed in both cases (1 and 2 failures), and after I restored the code all 9 passed with `python -m unittest -v`.
+
 ## Status
 
-Implemented 2026-12-09 except gated task 5.1 (AI note in the README), which waits on the candidate. 9 of 9 feasible tasks done; 9 tests pass.
+Implemented 2026-12-09. All tasks done, including 5.1 (AI note); 9 tests pass.

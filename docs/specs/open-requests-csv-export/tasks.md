@@ -34,11 +34,11 @@ Environment for all: Python 3, project folder, no network, no install. Run: `pyt
 
 ## 5. Gated (waits on OQ4: the real AI session)
 
-- [ ] 5.1 [docs] Add the 3 to 5 sentence AI note to `README.md`: tool name, one real prompt used, one suggestion changed, rejected or verified and how it was checked (FR10, S9). Do not invent the prompt or the check.
+- [x] 5.1 [docs] Add the 3 to 5 sentence AI note to `README.md`: tool name, one real prompt used, one suggestion changed, rejected or verified and how it was checked (FR10, S9). Do not invent the prompt or the check.
 
 ## Definition of Done
 
 - [x] All tests pass with `python -m unittest -v`.
 - [x] AC1 to AC5 hold; the README commands work as written.
 - [x] No file in the project is outside the layout in design.md section 1 (plus `open_requests.csv` as the output).
-- [ ] Gated 5.1 done after the session; recording and submission message handled by the candidate (NG1, NG2).
+- [x] Gated 5.1 done after the session. Recording and submission message handled by the candidate (NG1, NG2).
